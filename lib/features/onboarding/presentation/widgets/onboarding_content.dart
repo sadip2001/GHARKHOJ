@@ -14,15 +14,18 @@ class OnboardingContent extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: SizedBox(
-                width: double.infinity,
-                child: Image.asset(item.imagePath, fit: BoxFit.cover),
+            child: Center(
+              child: FractionallySizedBox(
+                heightFactor: 0.7,
+                widthFactor: 0.85,
+                child: Image.asset(
+                  item.imagePath,
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 16),
           Text(
             item.title,
             textAlign: TextAlign.center,

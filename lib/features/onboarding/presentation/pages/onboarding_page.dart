@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gharkhoj/core/routes/app.route.dart';
-import 'package:gharkhoj/features/dashboard/pages/dashboard_page.dart';
+import 'package:gharkhoj/features/auth/presentation/pages/login_page.dart';
 
 import '../widgets/onboarding_content.dart';
 import '../widgets/page_indicator.dart';
@@ -60,13 +60,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
     });
   }
 
-  void _navigateToDashboard() {
-    AppRoutes.pushReplacement(context, const DashboardPage());
-  }
+  // void _navigateToDashboard() {
+  //   AppRoutes.pushReplacement(context, const DashboardPage());
+  // }
+  
+  void _navigateToLogin() {
+  AppRoutes.pushReplacement(context, const LoginPage());
+}
 
   void _onNext() {
     if (_isLastPage) {
-      _navigateToDashboard();
+      _navigateToLogin();
     } else {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 400),
@@ -76,74 +80,44 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: SafeArea(
+      child: Column(
         children: [
-          PageView.builder(
-            controller: _pageController,
-            onPageChanged: _onPageChanged,
-            itemCount: _pages.length,
-            itemBuilder: (context, index) {
-              return OnboardingContent(item: _pages[index]);
-            },
-          ),
-
-          // Skip button
-          Positioned(
-            top: MediaQuery.of(context).padding.top + 10,
-            right: 20,
-            child: TextButton(
-              onPressed: _navigateToDashboard,
-              child: const Text(
-                "Skip",
-                style: TextStyle(color: Colors.white70, fontSize: 16),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 12, top: 4),
+              child: TextButton(
+                onPressed: _navigateToLogin,
+                child: const Text('Skip'),
               ),
             ),
           ),
-
-          // Bottom controls
-          Positioned(
-            bottom: 50,
-            left: 0,
-            right: 0,
-            child: Column(
-              children: [
-                PageIndicator(
-                  itemCount: _pages.length,
-                  currentPage: _currentPage,
-                  activeColor: const Color(0xff99DAB3),
-                ),
-                const SizedBox(height: 30),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 55,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xff142725),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onPressed: _onNext,
-                      child: Text(
-                        _isLastPage ? "GET STARTED" : "NEXT",
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+          Expanded(
+            child: PageView.builder(
+              controller: _pageController,
+              onPageChanged: _onPageChanged,
+              itemCount: _pages.length,
+              itemBuilder: (context, index) =>
+                  OnboardingContent(item: _pages[index]),
+            ),
+          ),
+          PageIndicator(
+            itemCount: _pages.length,
+            currentPage: _currentPage,
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+            child: ElevatedButton(
+              onPressed: _onNext,
+              child: Text(_isLastPage ? 'Get Started' : 'Next'),
             ),
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 }

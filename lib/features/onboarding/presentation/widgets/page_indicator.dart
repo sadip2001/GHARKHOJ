@@ -1,35 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:gharkhoj/app/theme/app_colors.dart';
 
 class PageIndicator extends StatelessWidget {
   final int itemCount;
   final int currentPage;
-  final Color activeColor;
 
   const PageIndicator({
     super.key,
     required this.itemCount,
     required this.currentPage,
-    this.activeColor = const Color(0xff142725),
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(
-        itemCount,
-        (index) => AnimatedContainer(
+      children: List.generate(itemCount, (index) {
+        final isActive = currentPage == index;
+        return AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          margin: const EdgeInsets.symmetric(horizontal: 6),
-          height: 12,
-          // Active dot is a wider pill, inactive dots are circles
-          width: currentPage == index ? 24 : 12,
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          height: 8,
+          width: isActive ? 24 : 8,
           decoration: BoxDecoration(
-            color: currentPage == index ? activeColor : Colors.grey[400],
-            borderRadius: BorderRadius.circular(6),
+            color: isActive ? AppColors.primary : AppColors.border,
+            borderRadius: BorderRadius.circular(4),
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gharkhoj/app/theme/app_colors.dart';
 import 'package:gharkhoj/core/routes/app.route.dart';
 import 'package:gharkhoj/features/auth/presentation/pages/signup_page.dart';
-import 'package:gharkhoj/features/dashboard/pages/dashboard_page.dart';
+import 'package:gharkhoj/features/dashboard/presentation/pages/bottom_screen_layout.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -27,7 +27,7 @@ class _LoginPageState extends State<LoginPage> {
   void _handleLogin() {
     if (_formKey.currentState!.validate()) {
       // TODO: connect real login logic later
-      AppRoutes.pushAndRemoveUntil(context, const DashboardPage());
+      AppRoutes.pushReplacement(context, const BottomScreenLayout());
     }
   }
 

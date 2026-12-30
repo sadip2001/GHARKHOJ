@@ -11,6 +11,7 @@ class _Property {
   final String baths;
   final String extra;
   final IconData extraIcon;
+  final String imagePath;
   final bool verified;
 
   const _Property({
@@ -23,6 +24,7 @@ class _Property {
     required this.baths,
     required this.extra,
     required this.extraIcon,
+    required this.imagePath,
     this.verified = true,
   });
 }
@@ -59,6 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
       baths: '1 Bath',
       extra: 'Balcony',
       extraIcon: Icons.balcony_outlined,
+      imagePath: 'assets/images/property_one.jpg',
     ),
     _Property(
       type: 'House',
@@ -70,6 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
       baths: '3 Bath',
       extra: 'Parking',
       extraIcon: Icons.local_parking_rounded,
+      imagePath: 'assets/images/property_two.jpg', 
     ),
     _Property(
       type: 'Room',
@@ -81,6 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
       baths: '1 Bath',
       extra: 'Wi-Fi',
       extraIcon: Icons.wifi_rounded,
+      imagePath: 'assets/images/property_three.jpg',
       verified: false,
     ),
   ];
@@ -274,7 +279,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------- Categories ----------
   Widget _buildCategories() {
     return Row(
       children: [
@@ -376,18 +380,22 @@ class _HomeScreenState extends State<HomeScreen> {
           // Image area (placeholder until real images are added)
           Stack(
             children: [
-              Container(
-                height: 190,
-                width: double.infinity,
-                color: AppColors.field,
-                child: const Icon(
-                  Icons.home_work_outlined,
-                  size: 64,
-                  color: AppColors.border,
-                ),
-                // To use a real image, replace the child with:
-                // Image.asset('assets/images/property1.png', fit: BoxFit.cover)
-              ),
+              SizedBox(
+  height: 190,
+  width: double.infinity,
+  child: Image.asset(
+    p.imagePath,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) => Container(
+      color: AppColors.field,
+      child: const Icon(
+        Icons.home_work_outlined,
+        size: 64,
+        color: AppColors.border,
+      ),
+    ),
+  ),
+),
               Positioned(
                 top: 12,
                 left: 12,

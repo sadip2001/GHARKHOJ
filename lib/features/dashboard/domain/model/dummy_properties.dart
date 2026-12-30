@@ -3,7 +3,7 @@ import 'package:gharkhoj/features/dashboard/domain/model/property_model.dart';
 
 const List<Property> dummyProperties = [
   Property(
-    imagePath: 'assets/images/property1.jpg',
+    imagePath: 'assets/images/property_1.jpg',
     type: 'Apartment',
     title: 'Spacious 2BHK Furnished Apartment',
     location: 'Mahadevsthan, Koteshwor, Kathmandu',
@@ -15,7 +15,7 @@ const List<Property> dummyProperties = [
     extraIcon: Icons.balcony_outlined,
   ),
   Property(
-    imagePath: 'assets/images/property2.jpg',
+    imagePath: 'assets/images/property_two.jpg',
     type: 'House',
     title: 'Modern 4BHK House with Garden',
     location: 'Budhanilkantha, Kathmandu',
@@ -27,7 +27,7 @@ const List<Property> dummyProperties = [
     extraIcon: Icons.local_parking_rounded,
   ),
   Property(
-    imagePath: 'assets/images/property3.jpg',
+    imagePath: 'assets/images/property_three.jpg',
     type: 'Room',
     title: 'Single Room Near Ring Road',
     location: 'Kalanki, Kathmandu',

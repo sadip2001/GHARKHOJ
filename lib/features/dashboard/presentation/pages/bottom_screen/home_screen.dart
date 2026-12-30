@@ -3,7 +3,6 @@ import 'package:gharkhoj/app/theme/app_colors.dart';
 import 'package:gharkhoj/features/dashboard/domain/model/dummy_properties.dart';
 import 'package:gharkhoj/features/dashboard/domain/model/property_model.dart';
 
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -24,7 +23,6 @@ class _HomeScreenState extends State<HomeScreen> {
     ('Bhaktapur', '320+'),
     ('Pokhara', '510+'),
   ];
-
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // ---------- Top bar ----------
   Widget _buildTopBar() {
     return Row(
       children: [
@@ -109,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
- 
+  // ---------- Search ----------
   Widget _buildSearchRow() {
     return Row(
       children: [
@@ -152,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-
+  // ---------- City chips ----------
   Widget _buildCityChips() {
     return SizedBox(
       height: 40,
@@ -215,6 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // ---------- Categories ----------
   Widget _buildCategories() {
     return Row(
       children: [
@@ -267,7 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-
+  // ---------- Featured ----------
   Widget _buildSectionHeader() {
     return Row(
       children: [
@@ -313,25 +313,28 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Image area (placeholder until real images are added)
           Stack(
             children: [
               SizedBox(
-  height: 190,
-  width: double.infinity,
-  child: Image.asset(
-    p.imagePath,
-    fit: BoxFit.cover,
-    errorBuilder: (context, error, stackTrace) => Container(
-      color: AppColors.field,
-      child: const Icon(
-        Icons.home_work_outlined,
-        size: 64,
-        color: AppColors.border,
-      ),
-    ),
-  ),
-),
+                height: 190,
+                width: double.infinity,
+                child: Image.asset(
+                  p.imagePath,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    // Prints which image path failed to load
+                    debugPrint('Image failed: ${p.imagePath} -> $error');
+                    return Container(
+                      color: AppColors.field,
+                      child: const Icon(
+                        Icons.home_work_outlined,
+                        size: 64,
+                        color: AppColors.border,
+                      ),
+                    );
+                  },
+                ),
+              ),
               Positioned(
                 top: 12,
                 left: 12,

@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Namaste, Aarav 👋',
+          'Namaste, sadip 👋',
           style: TextStyle(color: AppColors.textMuted, fontSize: 14),
         ),
         SizedBox(height: 4),

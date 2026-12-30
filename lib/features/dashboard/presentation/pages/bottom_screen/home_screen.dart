@@ -1,33 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gharkhoj/app/theme/app_colors.dart';
+import 'package:gharkhoj/features/dashboard/domain/model/dummy_properties.dart';
+import 'package:gharkhoj/features/dashboard/domain/model/property_model.dart';
 
-class _Property {
-  final String type;
-  final String title;
-  final String location;
-  final String price;
-  final String priceNote;
-  final String beds;
-  final String baths;
-  final String extra;
-  final IconData extraIcon;
-  final String imagePath;
-  final bool verified;
-
-  const _Property({
-    required this.type,
-    required this.title,
-    required this.location,
-    required this.price,
-    required this.priceNote,
-    required this.beds,
-    required this.baths,
-    required this.extra,
-    required this.extraIcon,
-    required this.imagePath,
-    this.verified = true,
-  });
-}
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -50,45 +25,6 @@ class _HomeScreenState extends State<HomeScreen> {
     ('Pokhara', '510+'),
   ];
 
-  final List<_Property> _properties = const [
-    _Property(
-      type: 'Apartment',
-      title: 'Spacious 2BHK Furnished Apartment',
-      location: 'Mahadevsthan, Koteshwor, Kathmandu',
-      price: 'Rs. 25,000',
-      priceNote: 'Negotiable',
-      beds: '2 Beds',
-      baths: '1 Bath',
-      extra: 'Balcony',
-      extraIcon: Icons.balcony_outlined,
-      imagePath: 'assets/images/property_one.jpg',
-    ),
-    _Property(
-      type: 'House',
-      title: 'Modern 4BHK House with Garden',
-      location: 'Budhanilkantha, Kathmandu',
-      price: 'Rs. 55,000',
-      priceNote: 'Fixed Price',
-      beds: '4 Beds',
-      baths: '3 Bath',
-      extra: 'Parking',
-      extraIcon: Icons.local_parking_rounded,
-      imagePath: 'assets/images/property_two.jpg', 
-    ),
-    _Property(
-      type: 'Room',
-      title: 'Single Room Near Ring Road',
-      location: 'Kalanki, Kathmandu',
-      price: 'Rs. 8,000',
-      priceNote: 'Negotiable',
-      beds: '1 Bed',
-      baths: '1 Bath',
-      extra: 'Wi-Fi',
-      extraIcon: Icons.wifi_rounded,
-      imagePath: 'assets/images/property_three.jpg',
-      verified: false,
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -108,8 +44,8 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 24),
           _buildSectionHeader(),
           const SizedBox(height: 12),
-          for (int i = 0; i < _properties.length; i++) ...[
-            _buildPropertyCard(i, _properties[i]),
+          for (int i = 0; i < dummyProperties.length; i++) ...[
+            _buildPropertyCard(i, dummyProperties[i]),
             const SizedBox(height: 16),
           ],
         ],
@@ -356,7 +292,7 @@ class _HomeScreenState extends State<HomeScreen> {
         TextButton(
           onPressed: () {},
           child: Text(
-            'View All (${_properties.length})',
+            'View All (${dummyProperties.length})',
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
         ),
@@ -364,7 +300,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildPropertyCard(int index, _Property p) {
+  Widget _buildPropertyCard(int index, Property p) {
     final isFav = _favorites.contains(index);
 
     return Container(

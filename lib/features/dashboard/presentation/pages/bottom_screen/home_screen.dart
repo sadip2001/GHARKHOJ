@@ -20,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ('All Nepal', null),
     ('Kathmandu', '1,240+'),
     ('Lalitpur', '850+'),
-    ('Bhaktapur', '320+'),
+    ('Bhaktapur', '450+'),
     ('Pokhara', '510+'),
   ];
 

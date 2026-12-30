@@ -108,7 +108,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------- Search ----------
   Widget _buildSearchRow() {
     return Row(
       children: [
@@ -127,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Where do you want to live in Nepal?',
+                    'Where do you want your next home?',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: AppColors.textMuted, fontSize: 14),
@@ -151,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------- City chips ----------
+
   Widget _buildCityChips() {
     return SizedBox(
       height: 40,
@@ -214,7 +213,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------- Categories ----------
+
   Widget _buildCategories() {
     return Row(
       children: [
@@ -267,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------- Featured ----------
+
   Widget _buildSectionHeader() {
     return Row(
       children: [
